@@ -1,0 +1,383 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 30px;
+    padding: 30px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 1.1em;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 메뉴 버튼 */
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-btn {
+    padding: 20px 30px;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.menu-btn.learn {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    color: white;
+}
+
+.menu-btn.quiz {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    color: white;
+}
+
+.menu-btn.game {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: white;
+}
+
+.menu-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.menu-btn:active {
+    transform: scale(0.98);
+}
+
+.mascot {
+    text-align: center;
+    font-size: 80px;
+    margin-top: 30px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* 뒤로 버튼 */
+.back-btn {
+    background: #eee;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #ddd;
+}
+
+/* 단 선택 그리드 */
+.dan-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.dan-btn {
+    padding: 15px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.dan-btn:hover {
+    transform: scale(1.1);
+}
+
+.dan-btn.active {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+/* 구구단 표시 */
+.dan-display {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+    font-size: 1.3em;
+    line-height: 2;
+    text-align: center;
+    min-height: 200px;
+}
+
+.dan-item {
+    padding: 5px 15px;
+    margin: 5px;
+    display: inline-block;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.dan-item:hover {
+    transform: scale(1.1);
+    background: #667eea;
+    color: white;
+}
+
+/* 점수 표시 */
+.score-display {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+/* 퀴즈 박스 */
+.question-box {
+    text-align: center;
+    padding: 20px;
+}
+
+.question {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.question.big {
+    font-size: 3em;
+}
+
+.answer-input {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.5em;
+    border: 3px solid #ddd;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.answer-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.3em;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: scale(1.02);
+}
+
+/* 피드백 */
+.feedback {
+    text-align: center;
+    font-size: 1.5em;
+    margin-top: 20px;
+    min-height: 50px;
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    80% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.feedback.correct {
+    color: #11998e;
+}
+
+.feedback.wrong {
+    color: #f5576c;
+}
+
+.streak {
+    text-align: center;
+    font-size: 1.2em;
+    color: #f5576c;
+    margin-top: 10px;
+}
+
+/* 게임 헤더 */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 15px;
+}
+
+/* 숫자 패드 */
+.number-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 300px;
+    margin: 0 auto 20px;
+}
+
+.number-pad button {
+    padding: 20px;
+    font-size: 1.5em;
+    border: none;
+    border-radius: 10px;
+    background: #f0f0f0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: bold;
+}
+
+.number-pad button:hover {
+    background: #e0e0e0;
+}
+
+.number-pad button:active {
+    transform: scale(0.95);
+    background: #667eea;
+    color: white;
+}
+
+.game-input {
+    font-size: 2em;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 결과 화면 */
+.result-box {
+    text-align: center;
+    padding: 30px;
+}
+
+.result-score {
+    font-size: 4em;
+    font-weight: bold;
+    color: #667eea;
+    margin: 20px 0;
+}
+
+.result-message {
+    font-size: 1.3em;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.result-stars {
+    font-size: 3em;
+    margin-bottom: 30px;
+}
+
+/* 반응형 */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+        border-radius: 20px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    .question {
+        font-size: 2em;
+    }
+    
+    .question.big {
+        font-size: 2.5em;
+    }
+    
+    .number-pad button {
+        padding: 15px;
+        font-size: 1.3em;
+    }
+}

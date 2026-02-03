@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 구구단 마스터</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 구구단 마스터</h1>
+            <p class="subtitle">재미있게 구구단을 배워요!</p>
+        </header>
+
+        <!-- 메인 메뉴 -->
+        <div id="menu" class="screen active">
+            <div class="menu-buttons">
+                <button class="menu-btn learn" onclick="showLearn()">
+                    📚 구구단 배우기
+                </button>
+                <button class="menu-btn quiz" onclick="startQuiz()">
+                    🎯 퀴즈 도전!
+                </button>
+                <button class="menu-btn game" onclick="startGame()">
+                    🎮 타임어택 게임
+                </button>
+            </div>
+            <div class="mascot">🦊</div>
+        </div>
+
+        <!-- 구구단 배우기 -->
+        <div id="learn" class="screen">
+            <button class="back-btn" onclick="showMenu()">← 뒤로</button>
+            <h2>📚 어떤 단을 배울까요?</h2>
+            <div class="dan-grid">
+                <button class="dan-btn" onclick="showDan(2)">2단</button>
+                <button class="dan-btn" onclick="showDan(3)">3단</button>
+                <button class="dan-btn" onclick="showDan(4)">4단</button>
+                <button class="dan-btn" onclick="showDan(5)">5단</button>
+                <button class="dan-btn" onclick="showDan(6)">6단</button>
+                <button class="dan-btn" onclick="showDan(7)">7단</button>
+                <button class="dan-btn" onclick="showDan(8)">8단</button>
+                <button class="dan-btn" onclick="showDan(9)">9단</button>
+            </div>
+            <div id="dan-display" class="dan-display"></div>
+        </div>
+
+        <!-- 퀴즈 모드 -->
+        <div id="quiz" class="screen">
+            <button class="back-btn" onclick="showMenu()">← 뒤로</button>
+            <div class="score-display">
+                <span>⭐ 점수: <span id="quiz-score">0</span></span>
+                <span>❤️ 생명: <span id="quiz-lives">3</span></span>
+            </div>
+            <div class="question-box">
+                <div id="quiz-question" class="question">2 × 3 = ?</div>
+                <input type="number" id="quiz-answer" class="answer-input" placeholder="정답 입력" autofocus>
+                <button class="submit-btn" onclick="checkQuizAnswer()">확인! ✓</button>
+            </div>
+            <div id="quiz-feedback" class="feedback"></div>
+            <div id="quiz-streak" class="streak"></div>
+        </div>
+
+        <!-- 타임어택 게임 -->
+        <div id="game" class="screen">
+            <button class="back-btn" onclick="endGame()">← 뒤로</button>
+            <div class="game-header">
+                <span>⏱️ <span id="game-timer">30</span>초</span>
+                <span>🎯 <span id="game-score">0</span>점</span>
+            </div>
+            <div class="question-box">
+                <div id="game-question" class="question big">? × ? = ?</div>
+                <div class="number-pad">
+                    <button onclick="inputNumber(1)">1</button>
+                    <button onclick="inputNumber(2)">2</button>
+                    <button onclick="inputNumber(3)">3</button>
+                    <button onclick="inputNumber(4)">4</button>
+                    <button onclick="inputNumber(5)">5</button>
+                    <button onclick="inputNumber(6)">6</button>
+                    <button onclick="inputNumber(7)">7</button>
+                    <button onclick="inputNumber(8)">8</button>
+                    <button onclick="inputNumber(9)">9</button>
+                    <button onclick="clearInput()">C</button>
+                    <button onclick="inputNumber(0)">0</button>
+                    <button onclick="submitGameAnswer()">✓</button>
+                </div>
+                <div id="game-input" class="game-input">_</div>
+            </div>
+            <div id="game-feedback" class="feedback"></div>
+        </div>
+
+        <!-- 결과 화면 -->
+        <div id="result" class="screen">
+            <div class="result-box">
+                <h2 id="result-title">🎉 게임 끝!</h2>
+                <div id="result-score" class="result-score">0점</div>
+                <div id="result-message" class="result-message"></div>
+                <div id="result-stars" class="result-stars"></div>
+                <button class="menu-btn" onclick="showMenu()">🏠 메뉴로</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
